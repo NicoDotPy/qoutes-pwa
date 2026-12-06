@@ -1,4 +1,11 @@
-const CACHE_NAME = "zitate-pwa-v1";
+const CACHE_NAME = "quotes-pwa-v1";document.getElementById("exportJsonBtn").onclick = () => {
+      downloadFile(`quotes-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state, null, 2), "application/json");
+    };
+
+    document.getElementById("exportTxtBtn").onclick = () => {
+      const lines = getVisibleQuotes().map((q) => `„${q.text}“ – ${q.author || t().unknown}`);
+      downloadFile(`quotes-${new Date().toISOString().slice(0, 10)}.txt`, lines.join("\n\n"), "text/plain;charset=utf-8");
+    };
 const ASSETS = [
   "./",
   "./index.html",

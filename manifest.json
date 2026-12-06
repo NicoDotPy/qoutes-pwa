@@ -1,7 +1,7 @@
 {
-  "name": "Zitate",
-  "short_name": "Zitate",
-  "description": "Persönliche Zitatesammlung mit Kategorien, Favoriten und Sync",
+  "name": "Quotes",
+  "short_name": "Quotes",
+  "description": "Personal Quotes collection with categories, favourites and sync",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -548,10 +548,10 @@
       const statusEl = document.getElementById("syncStatusText");
       statusEl.textContent = "Status: Sende…";
       const payload = {
-        description: "Zitate App Backup Sync",
+        description: "Quotes App Backup Sync",
         public: false,
         files: {
-          "zitate_sync.json": {
+          "quotes_sync.json": {
             content: JSON.stringify(state, null, 2)
           }
         }
@@ -597,7 +597,7 @@
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        const file = data.files && data.files["zitate_sync.json"];
+        const file = data.files && data.files["quotes_sync.json"];
         if (!file || !file.content) throw new Error("Datei im Gist nicht gefunden");
         const remote = JSON.parse(file.content);
         if (Array.isArray(remote.quotes)) {
@@ -848,12 +848,12 @@
     }
 
     document.getElementById("exportJsonBtn").onclick = () => {
-      downloadFile(`zitate-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state, null, 2), "application/json");
+      downloadFile(`quotes-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state, null, 2), "application/json");
     };
 
     document.getElementById("exportTxtBtn").onclick = () => {
       const lines = getVisibleQuotes().map((q) => `„${q.text}“ – ${q.author || t().unknown}`);
-      downloadFile(`zitate-${new Date().toISOString().slice(0, 10)}.txt`, lines.join("\n\n"), "text/plain;charset=utf-8");
+      downloadFile(`quotes-${new Date().toISOString().slice(0, 10)}.txt`, lines.join("\n\n"), "text/plain;charset=utf-8");
     };
 
     document.getElementById("importJsonBtn").onclick = () => document.getElementById("importFileInput").click();
