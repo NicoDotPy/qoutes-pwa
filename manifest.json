@@ -1,0 +1,19 @@
+{
+  "name": "Zitate",
+  "short_name": "Zitate",
+  "description": "Persönliche Zitatesammlung mit Kategorien, Favoriten und Sync",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
