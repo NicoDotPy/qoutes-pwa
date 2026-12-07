@@ -20,17 +20,17 @@
   <header class="topbar" id="normalTopbar">
     <div class="topbar-row">
       <div class="topbar-left">
-        <button class="icon-btn" id="openDrawerBtn" aria-label="Menü"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-        <button class="icon-btn" id="syncNowBtn" title="Jetzt synchronisieren" style="display:none;"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button>
+        <button class="icon-btn" id="openDrawerBtn" data-i18n-aria="menu" aria-label="Menü"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button class="icon-btn" id="syncNowBtn" data-i18n-title="syncNowTitle" title="Jetzt synchronisieren" style="display:none;"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button>
       </div>
       <div class="topbar-center" id="quoteCounter">0 Zitate</div>
       <div class="topbar-right">
-        <button class="icon-btn" id="toggleSearchBtn" aria-label="Suche"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-        <button class="icon-btn" id="toggleMenuBtn" aria-label="Sortieren und Filtern">⋮</button>
+        <button class="icon-btn" id="toggleSearchBtn" data-i18n-aria="searchLabel" aria-label="Suche"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+        <button class="icon-btn" id="toggleMenuBtn" data-i18n-aria="sortFilterLabel" aria-label="Sortieren und Filtern">⋮</button>
 
         <div class="dropdown" id="filterMenu">
           <button class="dropdown-item" id="menuFavOnly">
-            <span id="menuFavOnlyLabel">Nur Favoriten</span>
+            <span id="menuFavOnlyLabel" data-i18n="favOnly">Nur Favoriten</span>
             <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
           </button>
           <div class="dropdown-sep"></div>
@@ -40,14 +40,14 @@
           <button class="dropdown-item sort-opt" data-sort="author_asc">Autor (A–Z)</button>
           <button class="dropdown-item sort-opt" data-sort="author_desc">Autor (Z–A)</button>
           <div class="dropdown-sep"></div>
-          <button class="dropdown-item" id="menuSelectMode">Auswählen</button>
+          <button class="dropdown-item" id="menuSelectMode" data-i18n="selectMode">Auswählen</button>
         </div>
       </div>
     </div>
     <div class="search-bar" id="searchBar">
       <div class="search-input-wrap">
-        <input type="text" id="searchInput" placeholder="Zitate oder Autoren durchsuchen…" />
-        <button class="mini-btn" id="clearSearchBtn" title="Suche leeren"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Zitate oder Autoren durchsuchen…" />
+        <button class="mini-btn" id="clearSearchBtn" data-i18n-title="clearSearch" title="Suche leeren"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
     </div>
   </header>
@@ -56,14 +56,14 @@
   <header class="topbar" id="selectionTopbar" style="display:none;">
     <div class="topbar-row">
       <div class="topbar-left">
-        <button class="icon-btn" id="exitSelectionBtn" aria-label="Auswahl beenden"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <button class="icon-btn" id="exitSelectionBtn" data-i18n-aria="exitSelection" aria-label="Auswahl beenden"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="topbar-center" id="selectionCountLabel">0 ausgewählt</div>
       <div class="topbar-right">
-        <button class="icon-btn" id="batchSelectAllBtn" title="Alle auswählen / abwählen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button>
-        <button class="icon-btn" id="batchFavBtn" title="Favorisieren / Entfavorisieren"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-        <button class="icon-btn" id="batchCatBtn" title="Kategorie zuweisen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg></button>
-        <button class="icon-btn" id="batchTrashBtn" title="In den Papierkorb"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></button>
+        <button class="icon-btn" id="batchSelectAllBtn" data-i18n-title="selectAllToggle" title="Alle auswählen / abwählen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button>
+        <button class="icon-btn" id="batchFavBtn" data-i18n-title="batchFav" title="Favorisieren / Entfavorisieren"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+        <button class="icon-btn" id="batchCatBtn" data-i18n-title="batchCat" title="Kategorie zuweisen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg></button>
+        <button class="icon-btn" id="batchTrashBtn" data-i18n-title="batchTrash" title="In den Papierkorb"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></button>
       </div>
     </div>
   </header>
@@ -72,32 +72,32 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="navDrawer">
     <div class="drawer-header">
-      <span id="drawerTitle">Zitate</span>
-      <button class="mini-btn" id="closeDrawerBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <span id="drawerTitle" data-i18n="appTitle">Zitate</span>
+      <button class="mini-btn" id="closeDrawerBtn" data-i18n-aria="close" aria-label="Schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="drawer-scroll">
       <button class="drawer-item active" data-filter="all" id="filterAllBtn">
-        <span id="labelAllQuotes">Alle Zitate</span>
+        <span id="labelAllQuotes" data-i18n="allQuotes">Alle Zitate</span>
         <span class="badge" id="countAll">0</span>
       </button>
       <button class="drawer-item" data-filter="none" id="filterNoneBtn">
-        <span id="labelNoCategory">Keine</span>
+        <span id="labelNoCategory" data-i18n="noCategory">Keine</span>
         <span class="badge" id="countNone">0</span>
       </button>
       <button class="drawer-item" data-filter="trash" id="filterTrashBtn">
-        <span id="labelTrash">Papierkorb</span>
+        <span id="labelTrash" data-i18n="trash">Papierkorb</span>
         <span class="badge" id="countTrash">0</span>
       </button>
 
       <div class="drawer-section-head">
-        <span id="labelCategoriesHeader">Kategorien</span>
-        <button class="btn" id="newCategoryDrawerBtn" style="padding:4px 9px; font-size:12px;">+ Neu</button>
+        <span id="labelCategoriesHeader" data-i18n="categories">Kategorien</span>
+        <button class="btn" id="newCategoryDrawerBtn" data-i18n="newCategoryBtn" style="padding:4px 9px; font-size:12px;">+ Neu</button>
       </div>
       <div id="drawerCategoriesList"></div>
     </div>
     <div class="drawer-footer">
       <button class="drawer-item" id="openSettingsBtn" style="margin-bottom:0;">
-        <span id="labelSettings">Einstellungen</span>
+        <span id="labelSettings" data-i18n="settings">Einstellungen</span>
       </button>
     </div>
   </aside>
@@ -105,38 +105,38 @@
   <!-- Main Quote List -->
   <main class="container">
     <div id="trashToolbar" style="display:none; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <span style="font-size:14px; color:var(--muted);" id="trashHint">Gelöschte Zitate</span>
-      <button class="btn btn-danger" id="emptyTrashBtn">Papierkorb leeren</button>
+      <span style="font-size:14px; color:var(--muted);" id="trashHint" data-i18n="trashHint">Gelöschte Zitate</span>
+      <button class="btn btn-danger" id="emptyTrashBtn" data-i18n="emptyTrashBtn">Papierkorb leeren</button>
     </div>
     <div id="quotesList"></div>
   </main>
 
-  <button class="fab" id="addQuoteFab" aria-label="Neues Zitat">+</button>
+  <button class="fab" id="addQuoteFab" data-i18n-aria="newQuote" aria-label="Neues Zitat">+</button>
 
   <!-- Add / Edit Quote Modal -->
   <div class="modal-backdrop" id="quoteModalBackdrop">
     <div class="modal">
       <h2 id="quoteModalTitle">Neues Zitat</h2>
-      <label class="field-label" for="quoteTextInput" id="lblQuoteText">Zitattext *</label>
-      <textarea class="textarea" id="quoteTextInput" placeholder="Zitat eingeben…"></textarea>
+      <label class="field-label" for="quoteTextInput" id="lblQuoteText" data-i18n="quoteTextLabel">Zitattext *</label>
+      <textarea class="textarea" id="quoteTextInput" data-i18n-placeholder="quoteTextPlaceholder" placeholder="Zitat eingeben…"></textarea>
 
-      <label class="field-label" for="quoteAuthorInput" id="lblQuoteAuthor">Autor *</label>
+      <label class="field-label" for="quoteAuthorInput" id="lblQuoteAuthor" data-i18n="authorLabel">Autor *</label>
       <div class="inline-row">
-        <input class="input" id="quoteAuthorInput" list="authorsDatalist" placeholder="Autor eingeben…" />
-        <button type="button" class="btn" id="setUnknownAuthorBtn" style="white-space:nowrap;">Unbekannt</button>
+        <input class="input" id="quoteAuthorInput" list="authorsDatalist" data-i18n-placeholder="authorPlaceholder" placeholder="Autor eingeben…" />
+        <button type="button" class="btn" id="setUnknownAuthorBtn" data-i18n="unknown" style="white-space:nowrap;">Unbekannt</button>
       </div>
       <datalist id="authorsDatalist"></datalist>
 
-      <label class="field-label" id="lblQuoteCats">Kategorien (Mehrfachauswahl)</label>
+      <label class="field-label" id="lblQuoteCats" data-i18n="categoriesMulti">Kategorien (Mehrfachauswahl)</label>
       <div class="chip-group" id="editorCategoryChips"></div>
       <div class="inline-row">
-        <input class="input" id="inlineNewCategoryInput" placeholder="Neue Kategorie anlegen…" />
+        <input class="input" id="inlineNewCategoryInput" data-i18n-placeholder="newCategoryPlaceholder" placeholder="Neue Kategorie anlegen…" />
         <button type="button" class="btn" id="inlineAddCategoryBtn">+</button>
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn" id="cancelQuoteModalBtn">Abbrechen</button>
-        <button type="button" class="btn btn-primary" id="saveQuoteModalBtn">Speichern</button>
+        <button type="button" class="btn" id="cancelQuoteModalBtn" data-i18n="cancel">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="saveQuoteModalBtn" data-i18n="save">Speichern</button>
       </div>
     </div>
   </div>
@@ -146,13 +146,13 @@
     <div class="modal">
       <h2 id="dupModalTitle">Mögliches Duplikat</h2>
       <p class="hint-text" id="dupModalDesc"></p>
-      <div class="field-label" id="lblExistingQuote">Bereits gespeichert:</div>
+      <div class="field-label" id="lblExistingQuote" data-i18n="dupExisting">Bereits gespeichert:</div>
       <div class="compare-box" id="dupExistingBox"></div>
-      <div class="field-label" id="lblNewQuote">Neueingabe:</div>
+      <div class="field-label" id="lblNewQuote" data-i18n="dupNew">Neueingabe:</div>
       <div class="compare-box" id="dupNewBox"></div>
       <div class="modal-actions">
-        <button type="button" class="btn" id="dupCancelBtn">Abbrechen</button>
-        <button type="button" class="btn btn-primary" id="dupSaveAnywayBtn">Trotzdem speichern</button>
+        <button type="button" class="btn" id="dupCancelBtn" data-i18n="cancel">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="dupSaveAnywayBtn" data-i18n="saveAnyway">Trotzdem speichern</button>
       </div>
     </div>
   </div>
@@ -160,11 +160,28 @@
   <!-- Batch Category Modal -->
   <div class="modal-backdrop" id="batchCatModalBackdrop">
     <div class="modal">
-      <h2 id="batchCatTitle">Kategorie zuweisen</h2>
-      <p class="hint-text" id="batchCatHint">Wähle eine Kategorie für alle markierten Zitate:</p>
+      <h2 id="batchCatTitle" data-i18n="batchCatTitle">Kategorie zuweisen</h2>
+      <p class="hint-text" id="batchCatHint" data-i18n="batchCatHint">Wähle eine Kategorie für alle markierten Zitate:</p>
       <div class="chip-group" id="batchCategoryChips"></div>
       <div class="modal-actions">
-        <button type="button" class="btn" id="closeBatchCatBtn">Schließen</button>
+        <button type="button" class="btn" id="closeBatchCatBtn" data-i18n="close">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share as Image Modal -->
+  <div class="modal-backdrop" id="shareModalBackdrop">
+    <div class="modal">
+      <h2 data-i18n="shareTitle">Als Bild teilen</h2>
+      <div class="share-preview"><canvas id="shareCanvas"></canvas></div>
+      <div class="field-label" data-i18n="shareStyle">Stil</div>
+      <div class="chip-group" id="shareThemeChips"></div>
+      <div class="field-label" data-i18n="shareFormat">Format</div>
+      <div class="chip-group" id="shareFormatChips"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="shareCloseBtn" data-i18n="close">Schließen</button>
+        <button type="button" class="btn" id="shareSaveBtn" data-i18n="shareSaveImage">Speichern</button>
+        <button type="button" class="btn btn-primary" id="shareSendBtn" data-i18n="shareSend">Teilen</button>
       </div>
     </div>
   </div>
@@ -172,7 +189,7 @@
   <!-- Settings Modal -->
   <div class="modal-backdrop" id="settingsModalBackdrop">
     <div class="modal">
-      <h2 id="settingsTitle">Einstellungen</h2>
+      <h2 id="settingsTitle" data-i18n="settings">Einstellungen</h2>
 
       <div class="setting-block">
         <label class="field-label" for="langSelect" id="lblLanguage">Sprache / Language</label>
@@ -183,35 +200,39 @@
       </div>
 
       <div class="setting-block">
-        <div class="field-label" id="lblSyncTitle">Cloud-Sync (GitHub Gist – Handy & Laptop)</div>
-        <p class="hint-text" id="lblSyncHint">
+        <div class="field-label" id="lblSyncTitle" data-i18n="syncTitle">Cloud-Sync (GitHub Gist – Handy & Laptop)</div>
+        <p class="hint-text" id="lblSyncHint" data-i18n="syncHint">
           Optional: Hinterlege einen GitHub Personal Access Token (mit „gist“-Berechtigung) und dieselbe Gist-ID auf Handy und Laptop. Ohne Token bleibt alles 100 % lokal.
         </p>
-        <input class="input" type="password" id="gistTokenInput" placeholder="GitHub Token (ghp_... oder github_pat_...)" />
+        <input class="input" type="password" id="gistTokenInput" data-i18n-placeholder="tokenPlaceholder" placeholder="GitHub Token (ghp_... oder github_pat_...)" autocomplete="off" />
         <div class="inline-row">
-          <input class="input" type="text" id="gistIdInput" placeholder="Gist-ID (wird beim ersten Upload erzeugt)" />
-          <button type="button" class="btn" id="saveSyncConfigBtn">Speichern</button>
+          <input class="input" type="text" id="gistIdInput" data-i18n-placeholder="gistIdPlaceholder" placeholder="Gist-ID (wird beim ersten Upload erzeugt)" autocomplete="off" />
+          <button type="button" class="btn" id="saveSyncConfigBtn" data-i18n="save">Speichern</button>
         </div>
+        <label class="toggle-row" for="autoSyncToggle">
+          <input type="checkbox" id="autoSyncToggle" />
+          <span data-i18n="autoSync">Auto-Sync</span>
+        </label>
+        <p class="hint-text" data-i18n="autoSyncHint">Gleicht automatisch ab: beim Start, nach Änderungen, beim Zurückkehren in die App und regelmäßig im Hintergrund. Änderungen von Handy und Laptop werden zusammengeführt, nichts wird einfach überschrieben.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn" id="syncPullBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> Vom Gist laden</button>
-          <button type="button" class="btn" id="syncPushBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg> Zum Gist senden</button>
+          <button type="button" class="btn" id="syncRunBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> <span data-i18n="syncNow">Jetzt synchronisieren</span></button>
         </div>
         <div class="sync-status" id="syncStatusText">Status: Lokal</div>
       </div>
 
       <div class="setting-block">
-        <div class="field-label" id="lblBackupTitle">Datensicherung</div>
+        <div class="field-label" id="lblBackupTitle" data-i18n="backupTitle">Datensicherung</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn" id="exportJsonBtn">JSON-Export</button>
-          <button type="button" class="btn" id="exportTxtBtn">TXT-Export</button>
-          <button type="button" class="btn" id="importJsonBtn">JSON-Import</button>
+          <button type="button" class="btn" id="exportJsonBtn" data-i18n="exportJson">JSON-Export</button>
+          <button type="button" class="btn" id="exportTxtBtn" data-i18n="exportTxt">TXT-Export</button>
+          <button type="button" class="btn" id="importJsonBtn" data-i18n="importJson">JSON-Import</button>
           <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
         </div>
       </div>
 
       <div class="setting-block">
-        <div class="field-label" id="lblHelpTitle">Bedienung & Tipps</div>
-        <p class="hint-text" id="lblHelpText">
+        <div class="field-label" id="lblHelpTitle" data-i18n="helpTitle">Bedienung & Tipps</div>
+        <p class="hint-text" id="lblHelpText" data-i18n-html="helpText">
           • Favoriten (Stern) stehen in jeder Sortierung ganz oben.<br/>
           • Karte lange gedrückt halten aktiviert die Mehrfachauswahl.<br/>
           • Ab ≥ 85 % Ähnlichkeit warnt der Duplikatschutz vor Doppelungen.<br/>
@@ -220,7 +241,7 @@
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn btn-primary" id="closeSettingsBtn">Fertig</button>
+        <button type="button" class="btn btn-primary" id="closeSettingsBtn" data-i18n="done">Fertig</button>
       </div>
     </div>
   </div>
