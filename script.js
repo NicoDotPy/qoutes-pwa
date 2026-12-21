@@ -120,13 +120,30 @@
         shareStyle: "Stil",
         shareFormat: "Format",
         themeDark: "Dunkel",
-        themeLight: "Hell",
         themeGold: "Gold",
-        formatSquare: "Quadrat",
-        formatPortrait: "Hochformat 4:5",
-        formatStory: "Story 9:16",
+        themeMelancholy: "Melancholie",
+        themeLife: "Lebensfreude",
+        themeMotivation: "Motivation",
+        themeLove: "Liebe",
+        themeNature: "Natur",
+        themeWisdom: "Weisheit",
+        formatSquare: "Quadrat (1:1)",
+        formatPortrait: "Hochformat (9:16)",
+        formatWide: "Querformat (16:9)",
+        formatCard: "Karte (1:1,6)",
+        customShareTitle: "Eigenes Seitenverhältnis",
+        customPresetNamePlaceholder: "Name des Formates",
+        customWidth: "Breite",
+        customHeight: "Höhe",
+        customRatioWidth: "Verhältnis Breite",
+        customRatioHeight: "Verhältnis Höhe",
+        customModeSize: "Größe",
+        customModeRatio: "Seitenverhältnis",
+        customSavePreset: "Speichern",
+        customPresetSaved: "Eigenes Format-Preset gespeichert",
+        customPresetNameRequired: "Bitte einen Namen für das Format eingeben.",
         shareSend: "Teilen",
-        shareSaveImage: "Speichern",
+        shareSaveImage: "Bild speichern",
         imageSaved: "Bild gespeichert",
         shareFailed: "Bild konnte nicht erstellt werden"
       },
@@ -239,13 +256,30 @@
         shareStyle: "Style",
         shareFormat: "Format",
         themeDark: "Dark",
-        themeLight: "Light",
         themeGold: "Gold",
-        formatSquare: "Square",
-        formatPortrait: "Portrait 4:5",
-        formatStory: "Story 9:16",
+        themeMelancholy: "Melancholy",
+        themeLife: "Joy of life",
+        themeMotivation: "Motivation",
+        themeLove: "Love",
+        themeNature: "Nature",
+        themeWisdom: "Wisdom",
+        formatSquare: "Square (1:1)",
+        formatPortrait: "Portrait (9:16)",
+        formatWide: "Landscape (16:9)",
+        formatCard: "Card (1:1.6)",
+        customShareTitle: "Custom aspect ratio",
+        customPresetNamePlaceholder: "Format name",
+        customWidth: "Width",
+        customHeight: "Height",
+        customRatioWidth: "Ratio width",
+        customRatioHeight: "Ratio height",
+        customModeSize: "Dimensions",
+        customModeRatio: "Aspect ratio",
+        customSavePreset: "Save",
+        customPresetSaved: "Custom preset saved",
+        customPresetNameRequired: "Please enter a preset name.",
         shareSend: "Share",
-        shareSaveImage: "Save",
+        shareSaveImage: "Save image",
         imageSaved: "Image saved",
         shareFailed: "Could not create the image"
       }
@@ -254,7 +288,7 @@
     /* ==== PURE:START ==== (reine Logik ohne DOM-Zugriff, wird separat getestet) */
 
     function emptyState() {
-      return { lang: "de", updatedAt: 0, categories: [], quotes: [], tombstones: { quotes: {}, categories: {} } };
+      return { lang: "de", updatedAt: 0, categories: [], quotes: [], shareFormatPresets: [], tombstones: { quotes: {}, categories: {} } };
     }
 
     function cleanMap(m) {
@@ -290,11 +324,21 @@
           };
         });
       const tomb = s.tombstones && typeof s.tombstones === "object" ? s.tombstones : {};
+      const shareFormatPresets = (Array.isArray(s.shareFormatPresets) ? s.shareFormatPresets : [])
+        .filter((preset) => preset && preset.id && preset.name)
+        .map((preset) => ({
+          id: String(preset.id),
+          name: String(preset.name).trim().slice(0, 40),
+          w: Math.max(1, Math.min(4096, Number(preset.w) || 1080)),
+          h: Math.max(1, Math.min(4096, Number(preset.h) || 1080))
+        }))
+        .filter((preset) => preset.name);
       return {
         lang: s.lang === "en" ? "en" : "de",
         updatedAt: base,
         categories,
         quotes,
+        shareFormatPresets,
         tombstones: { quotes: cleanMap(tomb.quotes), categories: cleanMap(tomb.categories) }
       };
     }
@@ -361,12 +405,18 @@
         const cur = qmap.get(q.id);
         qmap.set(q.id, cur ? pickNewer(cur, copy, quoteKey) : copy);
       });
+      const presetMap = new Map();
+      [...(local.shareFormatPresets || []), ...(remote.shareFormatPresets || [])].forEach((preset) => {
+        const cur = presetMap.get(preset.id);
+        if (!cur || JSON.stringify(preset) > JSON.stringify(cur)) presetMap.set(preset.id, preset);
+      });
 
       return {
         lang: local.lang,
         updatedAt: Math.max(local.updatedAt, remote.updatedAt),
         categories: [...cats.values()],
         quotes: [...qmap.values()],
+        shareFormatPresets: [...presetMap.values()].sort((a, b) => a.id.localeCompare(b.id)),
         tombstones: tomb
       };
     }
@@ -397,7 +447,8 @@
         sameMap(indexQuotes(a.quotes), indexQuotes(b.quotes)) &&
         sameMap(indexCats(a.categories), indexCats(b.categories)) &&
         sameMap(a.tombstones.quotes, b.tombstones.quotes) &&
-        sameMap(a.tombstones.categories, b.tombstones.categories)
+        sameMap(a.tombstones.categories, b.tombstones.categories) &&
+        JSON.stringify(a.shareFormatPresets || []) === JSON.stringify(b.shareFormatPresets || [])
       );
     }
 
@@ -516,6 +567,17 @@
     let state = loadState();
     let syncConfig = loadSyncConfig();
     let prefs = loadPrefs();
+    if (Array.isArray(prefs.shareFormatPresets) && prefs.shareFormatPresets.length) {
+      state = normalizeState({
+        ...state,
+        shareFormatPresets: [...state.shareFormatPresets, ...prefs.shareFormatPresets]
+      });
+      state.shareFormatPresets = [...new Map(state.shareFormatPresets.map((preset) => [preset.id, preset])).values()]
+        .sort((a, b) => a.id.localeCompare(b.id));
+      delete prefs.shareFormatPresets;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (_) {}
+    }
     let ui = {
       filter: "all", // "all" | "none" | "trash" | categoryId
       onlyFavorites: false,
@@ -531,6 +593,8 @@
       shareQuoteId: null,
       shareTheme: prefs.shareTheme,
       shareFormat: prefs.shareFormat,
+      customFormat: { name: "", w: 1080, h: 1080 },
+      customFormatMode: "size",
       shareBlob: null,
       shareRenderId: 0
     };
@@ -560,7 +624,7 @@
     }
 
     function loadPrefs() {
-      const base = { shareTheme: "dark", shareFormat: "square" };
+      const base = { shareTheme: "dark", shareFormat: "square", shareFormatPresets: [] };
       try {
         const raw = localStorage.getItem(PREFS_KEY);
         if (raw) return { ...base, ...JSON.parse(raw) };
@@ -571,6 +635,7 @@
     function savePrefs() {
       prefs.shareTheme = ui.shareTheme;
       prefs.shareFormat = ui.shareFormat;
+      delete prefs.shareFormatPresets;
       try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (_) {}
     }
 
@@ -1017,18 +1082,39 @@
     const SHARE_FONT = 'Georgia, "Times New Roman", "Noto Serif", serif';
     const SHARE_THEMES = {
       dark:  { bg1: "#1a1a1a", bg2: "#000000", text: "#f3f3f3", muted: "#9e9e9e", accent: "#ffc107", labelKey: "themeDark" },
-      light: { bg1: "#fbf7ee", bg2: "#efe7d6", text: "#1c1a16", muted: "#6f6757", accent: "#b7791f", labelKey: "themeLight" },
-      gold:  { bg1: "#ffd54f", bg2: "#f59e0b", text: "#1a1300", muted: "#4d3b00", accent: "#1a1300", labelKey: "themeGold" }
+      gold:  { bg1: "#120d04", bg2: "#4b2d08", text: "#fff1a8", muted: "#e4c86a", accent: "#ffc400", labelKey: "themeGold" },
+      melancholy: { bg1: "#18202f", bg2: "#070914", text: "#edf1f7", muted: "#abb6c9", accent: "#91a6c8", labelKey: "themeMelancholy" },
+      life: { bg1: "#ffda7a", bg2: "#f47b42", text: "#35200f", muted: "#68411f", accent: "#fff0b0", labelKey: "themeLife" },
+      motivation: { bg1: "#101d2c", bg2: "#0b5b52", text: "#ffffff", muted: "#bce8df", accent: "#54e2a9", labelKey: "themeMotivation" },
+      love: { bg1: "#5c102f", bg2: "#d14d78", text: "#fff7f9", muted: "#ffe0ea", accent: "#ffb3c7", labelKey: "themeLove" },
+      nature: { bg1: "#10251b", bg2: "#557a3d", text: "#fbfff4", muted: "#d7e7c4", accent: "#d1f56b", labelKey: "themeNature" },
+      wisdom: { bg1: "#10172f", bg2: "#365b82", text: "#f5f9ff", muted: "#cad9e9", accent: "#79c8ff", labelKey: "themeWisdom" }
     };
     const SHARE_FORMATS = {
       square:   { w: 1080, h: 1080, labelKey: "formatSquare" },
-      portrait: { w: 1080, h: 1350, labelKey: "formatPortrait" },
-      story:    { w: 1080, h: 1920, labelKey: "formatStory" }
+      portrait: { w: 1080, h: 1920, labelKey: "formatPortrait" },
+      wide:     { w: 1920, h: 1080, labelKey: "formatWide" },
+      card:     { w: 1080, h: 675, labelKey: "formatCard" }
     };
 
+    function resolveShareTheme(themeKey) {
+      if (SHARE_THEMES[themeKey]) return SHARE_THEMES[themeKey];
+      return SHARE_THEMES.dark;
+    }
+
+    function resolveShareFormat(formatKey) {
+      if (SHARE_FORMATS[formatKey]) return SHARE_FORMATS[formatKey];
+      if (formatKey === "custom") return { w: ui.customFormat.w, h: ui.customFormat.h };
+      if (formatKey && formatKey.startsWith("format:")) {
+        const preset = (state.shareFormatPresets || []).find((item) => item.id === formatKey.slice(7));
+        if (preset) return preset;
+      }
+      return SHARE_FORMATS.square;
+    }
+
     function renderShareImage(canvas, quote, themeKey, formatKey, unknownLabel) {
-      const th = SHARE_THEMES[themeKey] || SHARE_THEMES.dark;
-      const fmt = SHARE_FORMATS[formatKey] || SHARE_FORMATS.square;
+      const th = resolveShareTheme(themeKey);
+      const fmt = resolveShareFormat(formatKey);
       const W = fmt.w;
       const H = fmt.h;
       canvas.width = W;
@@ -1042,12 +1128,116 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // Dünner Rahmen
       ctx.save();
-      ctx.globalAlpha = 0.28;
+      ctx.globalAlpha = 0.72;
+      ctx.fillStyle = th.accent;
+      ctx.shadowColor = th.accent;
+      ctx.shadowBlur = Math.round(W * 0.018);
+
+      if (themeKey === "gold") {
+        ctx.globalAlpha = 0.14;
+        for (let i = 0; i < 8; i++) {
+          ctx.beginPath();
+          ctx.arc(W / 2, H / 2, Math.round(W * (0.18 + i * 0.045)), 0, Math.PI * 2);
+          ctx.strokeStyle = th.accent;
+          ctx.lineWidth = Math.max(2, W * 0.004);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 0.9;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `${Math.round(W * 0.055)}px Georgia`;
+        ctx.fillText("✦", W * 0.5, H * 0.08);
+      } else if (themeKey === "melancholy") {
+        ctx.globalAlpha = 0.28;
+        ctx.beginPath();
+        ctx.arc(W * 0.82, H * 0.18, W * 0.075, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.18;
+        ctx.strokeStyle = th.accent;
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 18; i++) {
+          const x = (i * 137) % (W + 180) - 90;
+          ctx.beginPath();
+          ctx.moveTo(x, H * 0.08);
+          ctx.lineTo(x - W * 0.025, H * 0.26);
+          ctx.stroke();
+        }
+      } else if (themeKey === "life") {
+        ctx.globalAlpha = 0.82;
+        ctx.beginPath();
+        ctx.arc(W / 2, H * 0.19, W * 0.09, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.5;
+        ctx.lineWidth = Math.max(4, W * 0.012);
+        for (let i = 0; i < 12; i++) {
+          const a = i * Math.PI / 6;
+          ctx.beginPath();
+          ctx.moveTo(W / 2 + Math.cos(a) * W * 0.11, H * 0.19 + Math.sin(a) * W * 0.11);
+          ctx.lineTo(W / 2 + Math.cos(a) * W * 0.15, H * 0.19 + Math.sin(a) * W * 0.15);
+          ctx.stroke();
+        }
+      } else if (themeKey === "motivation") {
+        ctx.globalAlpha = 0.18;
+        ctx.translate(W * 0.08, 0);
+        ctx.rotate(-0.14);
+        for (let i = 0; i < 5; i++) {
+          ctx.fillRect(-W * 0.3, H * (0.12 + i * 0.16), W * (0.6 + i * 0.09), H * 0.035);
+        }
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = 0.9;
+        ctx.font = `${Math.round(W * 0.07)}px Georgia`;
+        ctx.textAlign = "center";
+        ctx.fillText("↑", W * 0.5, H * 0.12);
+      } else if (themeKey === "love") {
+        ctx.globalAlpha = 0.82;
+        ctx.font = `${Math.round(W * 0.11)}px Georgia`;
+        ctx.textAlign = "left";
+        ctx.fillText("♥", W * 0.07, H * 0.15);
+        ctx.textAlign = "right";
+        ctx.fillText("♥", W * 0.93, H * 0.86);
+      } else if (themeKey === "nature") {
+        ctx.globalAlpha = 0.18;
+        ctx.translate(W * 0.05, H * 0.82);
+        ctx.rotate(-0.25);
+        for (let i = 0; i < 9; i++) {
+          ctx.beginPath();
+          ctx.ellipse(W * i * 0.055, -H * i * 0.025, W * 0.055, W * 0.018, i * 0.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+      } else if (themeKey === "wisdom") {
+        ctx.globalAlpha = 0.55;
+        ctx.textAlign = "center";
+        ctx.font = `${Math.round(W * 0.035)}px Georgia`;
+        const stars = [[0.13,0.14],[0.78,0.11],[0.88,0.28],[0.18,0.82],[0.72,0.86],[0.5,0.08]];
+        stars.forEach(([x,y]) => ctx.fillText("✦", W*x, H*y));
+        ctx.globalAlpha = 0.16;
+        ctx.strokeStyle = th.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(W*0.13,H*0.14); ctx.lineTo(W*0.78,H*0.11); ctx.lineTo(W*0.88,H*0.28);
+        ctx.moveTo(W*0.18,H*0.82); ctx.lineTo(W*0.72,H*0.86); ctx.lineTo(W*0.5,H*0.08);
+        ctx.stroke();
+      } else if (themeKey !== "dark") {
+        ctx.globalAlpha = 0.12;
+        ctx.beginPath();
+        ctx.arc(W * 0.5, H * 0.5, W * 0.35, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Rahmen
+      ctx.save();
+      ctx.globalAlpha = themeKey === "dark" ? 0.28 : themeKey === "gold" ? 0.72 : 0.32;
       ctx.strokeStyle = th.accent;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(36, 36, W - 72, H - 72);
+      ctx.lineWidth = themeKey === "dark" ? 3 : Math.max(3, W * 0.006);
+      const frame = themeKey === "dark" ? 36 : Math.round(W * 0.045);
+      ctx.strokeRect(frame, frame, W - frame * 2, H - frame * 2);
+      if (themeKey === "gold") {
+        ctx.lineWidth = Math.max(1, W * 0.002);
+        ctx.strokeRect(frame * 1.45, frame * 1.45, W - frame * 2.9, H - frame * 2.9);
+      }
       ctx.restore();
 
       const pad = Math.round(W * 0.1);
@@ -1146,18 +1336,26 @@
           const chip = document.createElement("button");
           chip.type = "button";
           chip.className = "chip" + (key === selectedKey ? " selected" : "");
-          chip.textContent = tr[items[key].labelKey];
+          chip.textContent = items[key].labelKey ? tr[items[key].labelKey] : items[key].label;
           chip.onclick = () => onPick(key);
           container.appendChild(chip);
         });
       };
-      build("shareThemeChips", SHARE_THEMES, ui.shareTheme, (key) => {
+      const themeItems = { ...SHARE_THEMES };
+      build("shareThemeChips", themeItems, ui.shareTheme, (key) => {
         ui.shareTheme = key;
         savePrefs();
         renderShareChips();
         drawSharePreview();
       });
-      build("shareFormatChips", SHARE_FORMATS, ui.shareFormat, (key) => {
+      const formatItems = {
+        ...SHARE_FORMATS,
+        custom: { label: tr.customShareTitle }
+      };
+      (state.shareFormatPresets || []).forEach((preset) => {
+        if (preset && preset.id) formatItems[`format:${preset.id}`] = { label: preset.name || tr.customShareTitle };
+      });
+      build("shareFormatChips", formatItems, ui.shareFormat, (key) => {
         ui.shareFormat = key;
         savePrefs();
         renderShareChips();
@@ -1178,8 +1376,53 @@
       }, "image/png");
     }
 
+    function syncCustomFormatInputs() {
+      document.getElementById("customPresetName").value = ui.customFormat.name || "";
+      document.getElementById("customWidth").value = String(ui.customFormat.w);
+      document.getElementById("customHeight").value = String(ui.customFormat.h);
+      const divisor = (a, b) => b ? divisor(b, a % b) : a;
+      const gcd = divisor(ui.customFormat.w, ui.customFormat.h) || 1;
+      document.getElementById("customRatioWidth").value = String((ui.customFormat.w / gcd).toFixed(2).replace(/\.?0+$/, ""));
+      document.getElementById("customRatioHeight").value = String((ui.customFormat.h / gcd).toFixed(2).replace(/\.?0+$/, ""));
+      updateCustomFormatMode();
+    }
+
+    function readCustomFormatInputs() {
+      ui.customFormat.name = document.getElementById("customPresetName").value.trim();
+      if (ui.customFormatMode === "ratio") {
+        const ratioWidth = Math.max(0.01, Number(document.getElementById("customRatioWidth").value) || 1);
+        const ratioHeight = Math.max(0.01, Number(document.getElementById("customRatioHeight").value) || 1);
+        const scale = 1920 / Math.max(ratioWidth, ratioHeight);
+        ui.customFormat.w = Math.max(1, Math.round(ratioWidth * scale));
+        ui.customFormat.h = Math.max(1, Math.round(ratioHeight * scale));
+      } else {
+        ui.customFormat.w = Math.max(360, Math.min(4096, Number(document.getElementById("customWidth").value) || 1080));
+        ui.customFormat.h = Math.max(360, Math.min(4096, Number(document.getElementById("customHeight").value) || 1080));
+      }
+    }
+
+    function updateCustomFormatMode() {
+      document.getElementById("customSizeFields").hidden = ui.customFormatMode !== "size";
+      document.getElementById("customRatioFields").hidden = ui.customFormatMode !== "ratio";
+      document.querySelectorAll("#customFormatMode [data-custom-mode]").forEach((button) => {
+        button.classList.toggle("selected", button.dataset.customMode === ui.customFormatMode);
+      });
+    }
+
+    function setCustomFormatMode(mode) {
+      if (mode === ui.customFormatMode) return;
+      readCustomFormatInputs();
+      ui.customFormatMode = mode;
+      syncCustomFormatInputs();
+      ui.shareFormat = "custom";
+      savePrefs();
+      renderShareChips();
+      drawSharePreview();
+    }
+
     function openShareModal(quote) {
       ui.shareQuoteId = quote.id;
+      syncCustomFormatInputs();
       renderShareChips();
       document.getElementById("shareModalBackdrop").classList.add("open");
       drawSharePreview();
@@ -1258,6 +1501,29 @@
       }
       downloadBlob(shareFileName(quote), blob);
       showSnackbar(tr.imageSaved);
+    }
+
+    function saveLocalSharePreset() {
+      const tr = t();
+      readCustomFormatInputs();
+      const name = ui.customFormat.name.trim();
+      if (!name) {
+        showSnackbar(tr.customPresetNameRequired);
+        return;
+      }
+      const preset = {
+        id: uuid(),
+        name,
+        w: ui.customFormat.w,
+        h: ui.customFormat.h
+      };
+      state.shareFormatPresets = [...(state.shareFormatPresets || []), preset];
+      ui.shareFormat = `format:${preset.id}`;
+      savePrefs();
+      renderShareChips();
+      drawSharePreview();
+      saveState();
+      showSnackbar(tr.customPresetSaved);
     }
 
     /* ===== GitHub Gist Sync (zusammenführen statt überschreiben) ===== */
@@ -1411,6 +1677,10 @@
             state = merged;
             persistLocal();
             render();
+            if (document.getElementById("shareModalBackdrop").classList.contains("open")) {
+              renderShareChips();
+              drawSharePreview();
+            }
           }
           push = needsPush(merged, remote);
         }
@@ -1681,6 +1951,19 @@
     document.getElementById("shareCloseBtn").onclick = closeShareModal;
     document.getElementById("shareSendBtn").onclick = shareImage;
     document.getElementById("shareSaveBtn").onclick = saveShareImage;
+    ["customPresetName", "customWidth", "customHeight", "customRatioWidth", "customRatioHeight"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        readCustomFormatInputs();
+        ui.shareFormat = "custom";
+        savePrefs();
+        renderShareChips();
+        drawSharePreview();
+      });
+    });
+    document.querySelectorAll("#customFormatMode [data-custom-mode]").forEach((button) => {
+      button.onclick = () => setCustomFormatMode(button.dataset.customMode);
+    });
+    document.getElementById("saveCustomPresetBtn").onclick = saveLocalSharePreset;
 
     /* Settings, Export/Import & Sync Events */
     document.getElementById("openSettingsBtn").onclick = () => {

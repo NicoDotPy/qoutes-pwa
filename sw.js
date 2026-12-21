@@ -1,6 +1,6 @@
 // Bei jeder Änderung an den Dateien die Versionsnummer erhöhen,
 // damit alte Caches verworfen werden.
-const CACHE_NAME = "quotes-v2";
+const CACHE_NAME = "quotes-v6";
 
 const ASSETS = [
   "./",

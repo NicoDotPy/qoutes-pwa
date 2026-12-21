@@ -178,6 +178,23 @@
       <div class="chip-group" id="shareThemeChips"></div>
       <div class="field-label" data-i18n="shareFormat">Format</div>
       <div class="chip-group" id="shareFormatChips"></div>
+      <div class="field-label" data-i18n="customShareTitle">Eigenes Seitenverhältnis</div>
+      <input class="input" id="customPresetName" data-i18n-placeholder="customPresetNamePlaceholder" placeholder="Name des Formates" maxlength="40" />
+      <div class="chip-group" id="customFormatMode">
+        <button type="button" class="chip selected" data-custom-mode="size" data-i18n="customModeSize">Größe</button>
+        <button type="button" class="chip" data-custom-mode="ratio" data-i18n="customModeRatio">Seitenverhältnis</button>
+      </div>
+      <div class="custom-ratio-grid" id="customSizeFields">
+        <label><span data-i18n="customWidth">Breite</span><input type="number" id="customWidth" value="1080" min="360" max="4096" step="1" /></label>
+        <label><span data-i18n="customHeight">Höhe</span><input type="number" id="customHeight" value="1080" min="360" max="4096" step="1" /></label>
+      </div>
+      <div class="custom-ratio-grid" id="customRatioFields" hidden>
+        <label><span data-i18n="customRatioWidth">Verhältnis Breite</span><input type="number" id="customRatioWidth" value="1" min="0.01" max="1000" step="0.01" /></label>
+        <label><span data-i18n="customRatioHeight">Verhältnis Höhe</span><input type="number" id="customRatioHeight" value="1" min="0.01" max="1000" step="0.01" /></label>
+      </div>
+      <div class="preset-actions">
+        <button type="button" class="btn" id="saveCustomPresetBtn" data-i18n="save">Speichern</button>
+      </div>
       <div class="modal-actions">
         <button type="button" class="btn" id="shareCloseBtn" data-i18n="close">Schließen</button>
         <button type="button" class="btn" id="shareSaveBtn" data-i18n="shareSaveImage">Speichern</button>
