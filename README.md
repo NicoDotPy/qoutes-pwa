@@ -1,4 +1,4 @@
-> Version 1.0 | Upload at 12/06/2026 - 23:10 UTC
+> Version 1.1 | Upload at 12/21/2026 - 11:23 UTC
 # Quotes – Zitate-App
 **Sprache / Language:** [Deutsch](#deutsch) | [English](#english)
 
@@ -33,6 +33,9 @@ Sie läuft komplett im Browser, braucht keinen Server und ist für die Nutzung a
 - Papierkorb mit Wiederherstellen und endgültigem Löschen
 - Warnung bei möglichen Duplikaten
 - Export als JSON und TXT sowie Import von JSON
+- Zitate als gestaltete Bilder teilen oder speichern
+- Bildstile und Formate: Quadrat (1:1), Hochformat (9:16), Querformat (16:9) und Karte (1:1,6)
+- Eigene Seitenverhältnisse und Größen als Format-Presets speichern; Presets werden zusammen mit den Zitaten synchronisiert
 - Oberfläche auf Deutsch und Englisch
 - Optionaler Cloud-Sync über einen privaten GitHub Gist
 - Alle Daten werden lokal im Browser gespeichert (`localStorage`)
@@ -49,12 +52,16 @@ Der Sync ist optional. Ohne Token bleiben alle Daten lokal auf dem Gerät.
 
 1. Erstelle auf GitHub einen [Personal Access Token](https://github.com/settings/tokens) mit der Berechtigung `gist`.
 2. Öffne in der App die **Einstellungen** und trage den Token ein.
-3. Klicke auf **Speichern** und dann auf **Zum Gist senden**. Die Gist-ID wird beim ersten Upload erzeugt.
-4. Trage auf dem zweiten Gerät denselben Token und dieselbe Gist-ID ein, klicke auf **Speichern** und dann auf **Vom Gist laden**.
+3. Speichere die Sync-Einstellungen. Beim ersten Sync wird ein privater Gist erstellt; seine ID erscheint in den Einstellungen.
+4. Trage auf jedem weiteren Gerät denselben Token und dieselbe Gist-ID ein und speichere die Einstellungen. Bei aktiviertem **Auto-Sync** werden Daten beim Start, nach Änderungen und regelmäßig im Hintergrund abgeglichen. Der Abgleich führt Änderungen zusammen, statt den Datenstand einfach zu überschreiben.
+5. Bei Bedarf kannst du unter **Einstellungen → Jetzt synchronisieren** manuell abgleichen.
+
+Zitate, Kategorien, Papierkorb und eigene Format-Presets liegen gemeinsam in `quotes_sync.json`. Aktualisiere die App auf allen Geräten, bevor du eigene Format-Presets synchronisierst: ältere App-Versionen kennen dieses zusätzliche Datenfeld nicht und können es beim Hochladen entfernen.
 
 ## Datenschutz und Sicherheit
 
 - Zitate und Einstellungen liegen im `localStorage` deines Browsers und werden nicht an einen eigenen Server gesendet.
+- Zitate, Kategorien, Papierkorb und eigene Format-Presets werden gemeinsam in der Gist-Datei `quotes_sync.json` gespeichert.
 - Der GitHub-Token wird ebenfalls im Browser gespeichert. Verwende nur ein Gerät, dem du vertraust, und vergib dem Token ausschließlich die Berechtigung `gist`.
 - Teile deinen Token niemals öffentlich und committe ihn nicht in das Repository.
 
@@ -97,6 +104,9 @@ It runs entirely in the browser, needs no server and is designed for use on both
 - Trash with restore and permanent delete
 - Warning for possible duplicates
 - Export as JSON and TXT, import from JSON
+- Share or save quotes as styled images
+- Image styles and formats: square (1:1), portrait (9:16), landscape (16:9) and card (1:1.6)
+- Save custom aspect ratios and dimensions as format presets; presets sync together with quotes
 - Interface in German and English
 - Optional cloud sync via a private GitHub Gist
 - All data is stored locally in the browser (`localStorage`)
@@ -113,12 +123,16 @@ Sync is optional. Without a token, all data stays on your device.
 
 1. Create a GitHub [Personal Access Token](https://github.com/settings/tokens) with the `gist` permission.
 2. Open the app **Settings** and enter the token.
-3. Click **Save**, then **Send to Gist**. The Gist ID is created on the first upload.
-4. On your second device, enter the same token and Gist ID, click **Save**, then **Load from Gist**.
+3. Save the sync settings. A private Gist is created on the first sync; its ID appears in Settings.
+4. On each additional device, enter the same token and Gist ID and save the settings. With **Auto-sync** enabled, data syncs on startup, after changes and regularly in the background. Changes are merged rather than simply overwriting the data.
+5. To sync manually, use **Settings → Sync now**.
+
+Quotes, categories, trash and custom format presets are stored together in `quotes_sync.json`. Update the app on all devices before syncing custom format presets: older app versions do not recognize this additional data field and may remove it when they upload.
 
 ## Privacy and Security
 
 - Quotes and settings are stored in your browser's `localStorage` and are not sent to a server of your own.
+- Quotes, categories, trash and custom aspect-ratio presets are stored together in the Gist file `quotes_sync.json`.
 - The GitHub token is also stored in the browser. Only use a device you trust and give the token the `gist` permission only.
 - Never share your token publicly and never commit it to the repository.
 
